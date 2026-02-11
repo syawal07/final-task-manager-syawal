@@ -76,4 +76,4 @@ filterBtns.forEach(btn => {
             }
         });
     });
-});
+});// End of script
