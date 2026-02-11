@@ -12,3 +12,7 @@ A simple Task Manager built with HTML, CSS, and JavaScript.
 - HTML5
 - CSS3 (Variables, Flexbox)
 - Vanilla JavaScript
+
+## Installation
+1. Clone the repo
+2. Open index.html
