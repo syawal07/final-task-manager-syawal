@@ -34,3 +34,46 @@ function manageTask(e) {
     item.classList.toggle("completed");
   }
 }
+// --- NEW FEATURES ---
+
+// Dark Mode
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
+
+// Filtering
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        document.querySelector('.filter-btn.active').classList.remove('active');
+        e.target.classList.add('active');
+        
+        const filterValue = e.target.getAttribute('data-filter');
+        const tasks = taskList.childNodes;
+        
+        tasks.forEach(task => {
+            if (task.nodeType === 1) { // Ensure it's an element
+                switch(filterValue) {
+                    case "all":
+                        task.style.display = "flex";
+                        break;
+                    case "completed":
+                        if (task.querySelector('span').classList.contains('completed')) {
+                            task.style.display = "flex";
+                        } else {
+                            task.style.display = "none";
+                        }
+                        break;
+                    case "active":
+                        if (!task.querySelector('span').classList.contains('completed')) {
+                            task.style.display = "flex";
+                        } else {
+                            task.style.display = "none";
+                        }
+                        break;
+                }
+            }
+        });
+    });
+});
